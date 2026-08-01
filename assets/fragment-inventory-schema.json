@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "linearise analysis.json schema",
+  "description": "agent 在完成创意组装后写入的结构化分析，供 build_outline.py 渲染大纲。",
+  "type": "object",
+  "required": ["story_bible", "acts"],
+  "properties": {
+    "title": { "type": "string" },
+    "bible_sources": {
+      "type": "array",
+      "description": "被吸收进故事圣经（而非作为场景）的原片段 id 列表，用于覆盖检查",
+      "items": { "type": "string" }
+    },
+    "story_bible": {
+      "type": "object",
+      "required": ["logline", "characters"],
+      "properties": {
+        "logline": { "type": "string" },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": "string" },
+              "want": { "type": "string" },
+              "need": { "type": "string" },
+              "arc": { "type": "string" },
+              "relations": { "type": "string" }
+            }
+          }
+        },
+        "world": { "type": "string" },
+        "central_conflict": { "type": "string" },
+        "theme": { "type": "string" }
+      }
+    },
+    "acts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "scenes"],
+        "properties": {
+          "name": { "type": "string" },
+          "summary": { "type": "string" },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "source"],
+              "properties": {
+                "title": { "type": "string" },
+                "source": {
+                  "type": "string",
+                  "description": "原片段 id（如 F01）或 NEW 表示补拍场景"
+                },
+                "goal": { "type": "string" },
+                "conflict": { "type": "string" },
+                "payoff": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bridging_scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "logline": { "type": "string" },
+          "function": { "type": "string" }
+        }
+      }
+    },
+    "character_arcs": { "type": "string" },
+    "theme_payoff": { "type": "string" }
+  }
+}

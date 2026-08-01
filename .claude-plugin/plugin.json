@@ -1,0 +1,8 @@
+{
+  "name": "linearise",
+  "version": "1.0.0",
+  "description": "面向文字创作者：把零散故事片段与角色设定组装成完整电影/小说大纲的叙事工艺 skill。",
+  "author": {
+    "name": "Story Writer"
+  }
+}
